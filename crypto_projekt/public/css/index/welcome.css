@@ -1,0 +1,128 @@
+.grid-item-cst {
+    margin-top: 8rem;
+}
+
+.grid-item-cst .glow-holder {
+    max-width: 400px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.content-grid-cst .grid-item-cst:first-child,
+.content-grid-cst .grid-item-cst:nth-child(2) {
+    margin-top: 0 !important;
+}
+
+.content-grid-cst {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    justify-items: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 5vw;
+}
+
+/* Navbar bleibt über den Bubbles */
+.cst-nav {
+    position: relative;
+    z-index: 10;
+}
+
+/* Neon-Bubbles mit sanftem Glow, unterhalb der Navbar */
+.neon-effect {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(180px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
+    /* Damit sie hinter allem sind */
+    animation: floatingNeon 14s infinite ease-in-out alternate;
+    box-shadow: 0px 0px 20px rgba(248, 248, 255, 0.6),
+        0px 0px 35px rgba(248, 248, 255, 0.4),
+        0px 0px 50px rgba(248, 248, 255, 0.3);
+}
+
+/* Bubbles bewegen sich sanft */
+@keyframes floatingNeon {
+    0% {
+        transform: translateY(0px) scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.08);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(15px) scale(1);
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 1199px) {
+
+
+    .grid-item-cst {
+        order: var(--order);
+    }
+
+    .grid-item-cst:nth-child(4n-1),
+    .grid-item-cst:nth-child(4n) {
+        order: calc(var(--order) * -1);
+    }
+
+}
+
+@media (min-width: 1200px) {
+    .content-grid-cst {
+        grid-template-columns: repeat(2, minmax(400px, 1fr));
+        max-width: 1400px;
+        margin: 0 auto;
+        gap: 2.5rem;
+    }
+
+    .neon-effect {
+        filter: blur(200px);
+        opacity: 0.3;
+    }
+
+}
+
+@media (min-width: 1600px) {
+    .content-grid-cst {
+        grid-template-columns: repeat(2, minmax(450px, 1fr));
+        max-width: 1700px;
+        margin: 0 auto;
+        gap: 2rem;
+    }
+
+    .neon-effect {
+        filter: blur(350px);
+        opacity: 0.1;
+    }
+}
+
+@media (min-width: 1900px) {
+    .content-grid-cst {
+        grid-template-columns: repeat(2, minmax(500px, 1fr));
+        max-width: 1800px;
+        padding: 0 clamp(3rem, 8vw, 20rem);
+        gap: 1.5rem;
+    }
+
+    .neon-effect {
+        filter: blur(480px);
+        opacity: 0.10;
+    }
+}
+
+.anderson-row {
+    height: 125px;
+    margin-bottom: 2rem;
+    position: relative;
+    display: flex;
+}

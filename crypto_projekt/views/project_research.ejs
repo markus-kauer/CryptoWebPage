@@ -1,0 +1,191 @@
+<!-- Sidebar Navigation -->
+<div class="jump-to-navigator " id="jumpToNavigator">
+    <ul>
+        <% if (categories.length> 0) { %>
+
+            <% categories.forEach((category, index)=> { %>
+                <li>
+                    <a href="#section<%= index %>">
+                        <%= category.name %>
+                    </a>
+                </li>
+                <% }) %>
+                    <% } %>
+    </ul>
+</div>
+
+<!-- Section: Newest Crypto Researches -->
+<h3 class="text-center zoom-in text-elegant"> Newest Research </h3>
+
+<div class="row row-ctrl mb-5">
+    <div class="slider-container ">
+        <div class="slider-wrapper swiper-wrapper ">
+            <% newestResearches.forEach((research)=> { %>
+                <div class="slider-item swiper-slide " style="background-image: url('<%= research.imagePath %>');">
+                    <div class="slide-content">
+                        <h2 class="slide-title">
+                            <%= research.name %>
+                        </h2>
+                        <p class="slide-description">
+                            <%= research.description || "No Description Available" %>
+                        </p>
+                        <a href="<%= research.pdfPath || '#' %>" target="_blank" class="slide-button"><span>Read
+                                Now</span></a>
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+
+        <!-- Slider Pagination -->
+        <div class=" slider-controls zoom-in">
+            <ul class="slider-pagination">
+                <div class="slider-indicator"></div>
+                <% newestResearches.forEach((research, index)=> { %>
+                    <li class="slider-tab <%= index === 0 ? 'current' : '' %>">
+                        <%= research.name %>
+                    </li>
+                    <% }); %>
+            </ul>
+        </div>
+
+        <!-- Slider Navigations (Prev/Next) -->
+        <div class="slider-navigations ">
+            <button id="slide-prev"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-arrow-left" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8" />
+                </svg></button>
+            <button id="slide-next"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                    class="bi bi-arrow-right" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd"
+                        d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8" />
+                </svg></button>
+        </div>
+    </div>
+
+</div>
+
+<!-- Section: All Categories -->
+<div class="row fade-in row-ctrl slide-section">
+    <% if (categories && categories.length> 0) { %>
+        <% categories.forEach((category, index)=> { %>
+            <div id="section<%= index %>" class="parent-section mb-5 fade-in">
+                <h3 class="text-elegant">
+                    <%= category.name %>
+                </h3>
+                <div class="carousel">
+                    <% if (category.projects && category.projects.length> 0) { %>
+                        <% category.projects.forEach((research)=> { %>
+                            <div class="slick-slide">
+                                <div>
+                                    <div class="slick-slide">
+                                        <div class="carousel-item">
+                                            <div class="cst-card" data-id="<%= research.id %>">
+                                                <div class="image-container">
+                                                    <img src="/<%= research.imagePath %>" class="cst-card-img"
+                                                        alt="<%= research.name %>">
+                                                    <div class="rating-container">
+                                                        <span class="thumb thumb-up" data-entity-id="<%= research.id %>"
+                                                            data-type="project">👍
+                                                            <span class="thumb-count">
+                                                                <%= research.thumbsUp || 0 %>
+                                                            </span>
+                                                        </span>
+                                                        <span class="thumb thumb-down"
+                                                            data-entity-id="<%= research.id %>" data-type="project">👎
+                                                            <span class="thumb-count">
+                                                                <%= research.thumbsDown || 0 %>
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="dropdown-container">
+                                                        <button class="dropdown-button">
+                                                            <span class="dropdown-text">
+                                                                <%= research.subcategories?.[0]?.name
+                                                                    || 'Keine Kategorie' %>
+                                                            </span>
+                                                            <span class="dropdown-divider"></span>
+                                                            <span class="dropdown-arrow">&#x25BC;</span>
+                                                        </button>
+                                                        <ul class="dropdown-list">
+                                                            <% if (research.subcategories &&
+                                                                research.subcategories.length> 1) { %>
+                                                                <%
+                                                                    research.subcategories.slice(1).forEach((subcategory)=>
+                                                                    { %>
+                                                                    <li class="dropdown-item">
+                                                                        <%= subcategory.name %>
+                                                                    </li>
+                                                                    <% }); %>
+                                                                        <% } else { %>
+                                                                            <li class="dropdown-item">Keine
+                                                                                weiteren
+                                                                                Kategorien</li>
+                                                                            <% } %>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="cst-card-body mt-1">
+                                                    <button class="cybr-btn open-modal-btn" data-bs-toggle="modal"
+                                                        data-bs-target="#npc-modal" data-name="<%= research.name %>"
+                                                        data-pdf="/<%= research.pdfPath %>">
+                                                        <%= research.name %>
+                                                            <span aria-hidden>_</span>
+                                                            <span aria-hidden class="cybr-btn__glitch text-center">
+                                                                <%= research.name %>_
+                                                            </span>
+                                                            <span aria-hidden class="cybr-btn__tag">C-NPC</span>
+                                                    </button>
+                                                    <a href="<%= research.link %>" target="_blank"
+                                                        class="hidden-research-link"></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }); %>
+                                <% } else { %>
+                                    <p>No researches available for this category.</p>
+                                    <% } %>
+                </div>
+            </div>
+            <% }); %>
+                <% } else { %>
+                    <p>No categories found.</p>
+                    <% } %>
+</div>
+
+
+<div class="modal fade npc-modal" id="npc-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="close-icon" data-bs-dismiss="modal" aria-label="Close">&times;</div>
+            <div class="modal-body">
+                <embed id="modalPdfEmbed" src="" type="application/pdf" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="server-data" hidden data-categories='<%- JSON.stringify(categories) %>' data-currentpage="<%= currentPage %>">
+</div>
+
+
+
+
+<script nonce="<%= nonce %>" src="/js/sidebar.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.js"></script>
+<script nonce="<%= nonce %>" src="/js/slick_modal.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script nonce="<%= nonce %>" src="/js/slider_project.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script nonce="<%= nonce %>" src="/js/context_menu.js"></script>
+<script nonce="<%= nonce %>" src="/js/thumps.js"></script>
+
+<script nonce="<%= nonce %>" src="/js/searchbar.js">
+</script>

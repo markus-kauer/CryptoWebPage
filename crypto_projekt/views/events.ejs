@@ -1,0 +1,310 @@
+<div class="row row-ctrl zoom-in">
+    <% if (event_image.length> 0) { %>
+        <img src="<%= event_image %>" id="event_welcome" class="rounded shadow" alt="">
+        <% } %>
+            <h2 class="mt-4 text-center text-elegant">Crypto Events 2025</h2>
+</div>
+
+<section>
+    <div class="container mt-2 fade-in" style="margin-bottom: 0rem;">
+        <h2 class="text-elegant"></h2>
+
+        <div id="current-event">
+            <p id="event-name">Loading...</p>
+            <p id="event-url"></p>
+            <p id="event-countdown"></p> <!-- Countdown bleibt mit Effekten sichtbar -->
+
+            <p id="event-date"></p> <!-- Wird durch CSS versteckt -->
+            <p id="event-description"></p> <!-- Wird durch CSS versteckt -->
+        </div>
+
+        <div class="alert alert-warning hidden" id="no-event-alert">
+            No upcoming event found.
+        </div>
+    </div>
+</section>
+<section>
+    <h2 class="text-elegant text-center"></h2>
+    <div style="margin-bottom: 0rem;" id="Crypto_Events">
+        <% if (Object.keys(monthOrder).length> 0) { %>
+            <% Object.keys(monthOrder).forEach(month=> { %>
+                <% if (monthOrder[month].length> 0) { %>
+                    <div class="go-up">
+                        <div class="cst-card-news" data-modal="<%= month %>">
+                            <%= month.charAt(0).toUpperCase() + month.slice(1) %>
+                        </div>
+                    </div>
+                    <% } %>
+                        <% }); %>
+                            <% } %>
+    </div>
+</section>
+<img src="/images/mix/NPC_Trennlinie_004.png" style="margin-bottom: 2rem;" class="Trennlinie-image margin-adjustable">
+<!-- Modals für jeden Monat -->
+<% Object.keys(monthOrder).forEach(month=> { %>
+    <% if (monthOrder[month].length> 0) { %>
+        <div id="<%= month %>Modal" class="modal-news">
+            <div class="modal-news-content">
+                <div class="close-icon-n" data-bs-dismiss="modal-news" aria-label="Close">&times;</div>
+                <h2>
+                    <%= month.charAt(0).toUpperCase() + month.slice(1) %> Events
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% monthOrder[month].forEach(event=> { %>
+                            <tr>
+                                <td>
+                                    <%= event.name %>
+                                </td>
+                                <td>
+                                    <%= event.date %>
+                                </td>
+                                <td>
+                                    <%= event.description %>
+                                </td>
+                                <td><a href="<%= event.url %>" target="_blank">Link</a></td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <% } %>
+            <% }); %>
+
+                <section>
+                    <h2 class="mt-2 text-center text-elegant ">Stock Exchange Openings UTC +1</h2>
+                    <div class="exchanges" id="exchange-container">
+                    </div>
+                </section>
+                <script nonce="<%= nonce %>">
+                    document.addEventListener("DOMContentLoaded", () => {
+                        let bubbleCount = 0; // Zähler für links/rechts Muster
+
+                        function createBubble(yPosition) {
+                            const bubble = document.createElement("div");
+                            bubble.classList.add("neon-effect");
+
+                            let randomSize = Math.random() * 100 + 250; // Größe zwischen 250px und 350px
+                            bubble.style.width = `${randomSize}px`;
+                            bubble.style.height = `${randomSize}px`;
+
+                            // Immer abwechselnd links & rechts
+                            if (bubbleCount % 2 === 0) {
+                                bubble.style.left = "-80px"; // Links außerhalb des Bildschirms
+                            } else {
+                                bubble.style.right = "-80px"; // Rechts außerhalb des Bildschirms
+                            }
+
+                            // **Bubbles erscheinen direkt unter der Navbar (ab 60px Höhe)**
+                            bubble.style.top = `${yPosition + 60}px`;
+
+                            // Neon-Farben für modernen Look
+                            const colors = [
+                                "rgba(79, 209, 197, 0.4)",
+                                "rgba(255, 0, 255, 0.3)",
+                                "rgba(0, 255, 255, 0.4)",
+                                "rgba(255, 165, 0, 0.3)"
+                            ];
+                            bubble.style.background = `radial-gradient(circle, ${colors[bubbleCount % colors.length]}, rgba(0, 0, 0, 0))`;
+
+                            document.body.appendChild(bubble);
+                            bubbleCount++;
+                        }
+
+                        function generateInitialBubbles() {
+                            let numBubbles = 6; // Maximal 6 Bubbles
+                            for (let i = 0; i < numBubbles; i++) {
+                                createBubble(i * 350);
+                            }
+                        }
+
+                        generateInitialBubbles();
+                    });
+                </script>
+                <script nonce="<%= nonce %>">
+                    function getTimeUntilEvent(openTime, closeTime) {
+                        const now = new Date();
+                        const [openHour, openMinute] = openTime.split(':').map(Number);
+                        const [closeHour, closeMinute] = closeTime.split(':').map(Number);
+
+                        const openDate = new Date();
+                        openDate.setUTCHours(openHour, openMinute, 0, 0);
+
+                        const closeDate = new Date();
+                        closeDate.setUTCHours(closeHour, closeMinute, 0, 0);
+
+                        if (closeDate < now) {
+                            openDate.setUTCDate(openDate.getUTCDate() + 1);
+                            closeDate.setUTCDate(closeDate.getUTCDate() + 1);
+                        }
+                        return { openDate, closeDate };
+                    }
+
+                    function updateCountdowns() {
+                        document.querySelectorAll('.countdown').forEach(element => {
+                            const openTime = element.getAttribute('data-open-time');
+
+                            if (!openTime) {
+                                return;
+                            }
+
+                            const closeTime = element.getAttribute('data-close-time');
+                            const { openDate, closeDate } = getTimeUntilEvent(openTime, closeTime);
+                            const now = new Date();
+
+                            if (now >= openDate && now < closeDate) {
+                                element.innerHTML = "<span class='countdown-box'>OPEN</span>";
+                                return;
+                            }
+
+                            const diff = openDate - now;
+
+                            const hours = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                            const minutes = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                            const seconds = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+
+                            element.innerHTML = `
+          <span class="digit">${hours}</span> :
+          <span class="digit">${minutes}</span> :
+          <span class="digit">${seconds}</span>`;
+                        });
+                    }
+
+                    async function updateExchanges() {
+                        const exchanges = [
+                            { name: 'New York Stock Exchange (USA)', open: '15:30', close: '22:00' },
+                            { name: 'Nasdaq (USA)', open: '15:30', close: '22:00' },
+                            { name: 'Tokyo Stock Exchange (Japan)', open: '01:00', close: '07:00' },
+                            { name: 'Shanghai Stock Exchange (China)', open: '02:30', close: '08:00' },
+                            { name: 'London Stock Exchange (UK)', open: '09:00', close: '17:30' },
+                            { name: 'Toronto Stock Exchange (Canada)', open: '15:30', close: '22:00' },
+                            { name: 'Euronext (Europa)', open: '09:00', close: '17:30' },
+                            { name: 'Hong Kong Stock Exchange', open: '02:30', close: '09:00' },
+                            { name: 'SIX Swiss Exchange (Schweiz)', open: '09:00', close: '17:30' },
+                            { name: 'Australian Securities Exchange (Australien)', open: '01:00', close: '07:00' },
+                            { name: 'Bombay Stock Exchange (Indien)', open: '04:45', close: '11:00' },
+                            { name: 'Korea Exchange (Südkorea)', open: '01:00', close: '07:00' },
+                        ];
+
+                        const container = document.getElementById('exchange-container');
+                        container.innerHTML = '';
+
+                        exchanges.forEach(exchange => {
+                            const exchangeElement = document.createElement('div');
+                            exchangeElement.className = 'exchange-container';
+                            exchangeElement.innerHTML = `
+          <h2>${exchange.name}</h2>
+          <p><strong>Trading Hours (UTC):</strong> ${exchange.open} - ${exchange.close}</p>
+          <p><strong>Next Opening In:</strong></p>
+          <div class="countdown" data-open-time="${exchange.open}" data-close-time="${exchange.close}"></div>
+        `;
+                            container.appendChild(exchangeElement);
+                        });
+                        updateCountdowns();
+                    }
+
+                    updateExchanges();
+                    setInterval(updateCountdowns, 1000);
+                    setInterval(updateExchanges, 3600000);
+                </script>
+                <script nonce="<%= nonce %>">
+                    async function fetchNextEvent() {
+                        try {
+                            const response = await fetch('/next-event');
+                            if (!response.ok) {
+                                throw new Error(`HTTP Error! Status: ${response.status}`);
+                            }
+
+                            const nextEvent = await response.json();
+                            if (nextEvent.message === 'No upcoming event found') {
+                                document.getElementById('current-event').classList.add('hidden');
+                                document.getElementById('no-event-alert').classList.remove('hidden');
+                                return;
+                            }
+
+                            // Display event details
+                            document.getElementById('event-name').textContent = nextEvent.name || 'No name available';
+                            document.getElementById('event-date').textContent = new Date(nextEvent.date).toLocaleDateString('en-US'); // MM/DD/YYYY
+                            document.getElementById('event-description').textContent = nextEvent.description || 'No description available';
+                            document.getElementById('event-url').innerHTML = nextEvent.url && nextEvent.url !== "#"
+                                ? `<a href="${nextEvent.url}" target="_blank">Visit Source</a>`
+                                : 'No URL available';
+
+                            // Start countdown
+                            startCountdown(nextEvent.date);
+                        } catch (error) {
+                            console.error('Error:', error);
+                            document.getElementById('current-event').classList.add('hidden');
+                            document.getElementById('error-alert').classList.remove('hidden');
+                        }
+                    }
+
+                    function startCountdown(eventDate) {
+                        function updateCountdown() {
+                            const now = new Date();
+                            const eventTime = new Date(eventDate);
+                            const diff = Math.ceil((eventTime - now) / (1000 * 60 * 60 * 24)); // Days until event
+
+                            document.getElementById('event-countdown').innerHTML = diff === 0
+                                ? '<span class="countdown">Today</span>'
+                                : `<span class="countdown">In ${diff} days</span>`;
+                        }
+
+                        updateCountdown();
+                        setInterval(updateCountdown, 1000 * 60 * 60); // Update once per hour
+                    }
+
+                    document.addEventListener('DOMContentLoaded', fetchNextEvent);
+                </script>
+
+                <script nonce="<%= nonce %>">
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const cards = document.querySelectorAll('.cst-card-news');
+                        cards.forEach(card => {
+                            card.addEventListener('click', () => {
+                                const modalId = card.getAttribute('data-modal');
+                                showModal(modalId);
+                            });
+                        });
+
+                        const closeButtons = document.querySelectorAll('.modal-news .close-icon-n');
+                        closeButtons.forEach(button => {
+                            button.addEventListener('click', () => {
+                                const modal = button.closest('.modal-news');
+                                closeModal(modal.id);
+                            });
+                        });
+
+                        const modals = document.querySelectorAll('.modal-news');
+                        modals.forEach(modal => {
+                            modal.addEventListener('click', (e) => {
+                                if (e.target === modal) {
+                                    closeModal(modal.id);
+                                }
+                            });
+                        });
+                    });
+
+                    function showModal(id) {
+                        const modal = document.getElementById(`${id}Modal`);
+                        if (modal) {
+                            modal.style.display = 'block';
+                        }
+                    }
+
+                    function closeModal(id) {
+                        const modal = document.getElementById(id);
+                        if (modal) {
+                            modal.style.display = 'none';
+                        }
+                    }
+                </script>

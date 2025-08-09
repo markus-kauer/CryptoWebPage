@@ -1,0 +1,2 @@
+ALTER TABLE CategoryLearning_Learnings
+ADD COLUMN orderIndex INTEGER NOT NULL DEFAULT 0;

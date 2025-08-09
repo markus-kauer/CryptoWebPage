@@ -1,0 +1,4 @@
+    background-image: url('/images/bg/b3.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;

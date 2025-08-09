@@ -1,0 +1,587 @@
+<style>
+    table {
+        width: auto;
+    }
+
+    hr.dashed {
+        border-top: 3px dashed #bbb;
+        margin-top: 25px;
+        margin-bottom: 25px;
+    }
+
+    .flex-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .underline-highlight {
+        border-bottom: 3px solid var(--accent-color);
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    td {
+        color: var(--text-color);
+        max-width: 500px;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+
+    #visitor-counter-tab {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 5px 10px;
+        font-size: 14px;
+        font-family: Arial, sans-serif;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: opacity 0.3s;
+    }
+
+    #visitor-counter-tab:hover {
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<button class="toggle-btn" id="toggleButton">&#x25B6;</button>
+<div class="jump-to-navigator" id="jumpToNavigator">
+    <ul id="jumpToList"></ul>
+</div>
+<div class="container">
+    <div id="visitor-counter-tab">
+        👀 <span id="visitor-count">Loading...</span>
+    </div>
+    <!-- News-->
+    <h2 class=" h2-section underline-highlight mb-3">E V E N T S</h2>
+    <p> (👉ﾟヮﾟ)👉 Create, Edit, Delete Crypto-Events</p>
+    <br>
+
+    <section id="crypto-event-container">
+        <div class="col-12 text-center mb-4" style="margin: auto;">
+            <!-- Eingabefelder für die Erstellung eines neuen Crypto Events -->
+            <div class="d-flex flex-column align-items-center mb-3">
+                <div class="form-group mb-2 w-50">
+                    <input type="text" id="crypto-news-name" class="form-control" placeholder="Enter event name"
+                        required>
+                </div>
+                <div class="form-group mb-2 w-50">
+                    <input type="date" id="crypto-news-date" class="form-control" required>
+                </div>
+                <div class="form-group mb-2 w-50">
+                    <textarea id="crypto-news-description" class="form-control" rows="3"
+                        placeholder="Enter event description" required></textarea>
+                </div>
+                <div class="form-group mb-2 w-50">
+                    <input type="url" id="crypto-news-url" class="form-control" placeholder="Enter event URL" required>
+                </div>
+            </div>
+            <button type="button" id="add-crypto-event-btn" data-action="create" data-type="cryptoEvent"
+                class="btn btn-success w-25 mb-3">+</button>
+        </div>
+        <input type="text" class="form-control crypto-event-search" placeholder="Search Events bljad...">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>URL</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="crypto-event-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+    <br>
+    <div style="display: flex; align-items: center; text-align: center;">
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+        <span style="padding: 0 10px; color: #ffc400;">ヾ(￣▽￣) Bye~Bye~</span>
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+    </div>
+
+    <h2 class="underline-highlight mb-3 h2-section">P R O J E C T </h2>
+    <p>(👉ﾟヮﾟ)👉 Create, Edit, Delete Project, Subcategories, Categories</p>
+    <br>
+
+    <section>
+        <div id="newestProject-container">
+            <div class="col-4 text-center mt-4 mb-4" style="margin: auto;">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">NEWESTProjects</h3>
+                    <input type="text" id="newestProject-name" class="form-control" placeholder="Project Name" required>
+                    <input type="text" id="newestProject-description" class="form-control"
+                        placeholder="Project Description" required>
+                    <input type="url" id="newestProject-link" class="form-control" placeholder="Project Link" required>
+                    <input type="file" id="newestProject-image" class="form-control" accept="image/*">
+                    <input type="file" id="newestProject-pdf" class="form-control" accept="application/pdf">
+                    <button type="button" id="add-newestProject-btn" data-action="create" data-type="newestProject"
+                        class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control newestProject-search" placeholder="Search Projects...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project Name</th>
+                            <th>Project description</th>
+                            <th>Link</th>
+                            <th>Image</th>
+                            <th>PDF</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="newestProject-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <section>
+
+        <div id="project-category-container">
+            <div class="col-4  mt-4 mb-4">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Categories</h3>
+                    <input type="text" id="project-category-name" class="form-control"
+                        placeholder="Project Category Name" required>
+                    <button type="button" id="add-project-category-btn" data-action="create" data-type="projectCategory"
+                        class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control project-category-search" placeholder="Search Project Categories...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="project-category-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div id="project-subcategory-container">
+            <div class="col-4  mt-4 mb-4">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Subcategories</h3>
+                    <input type="text" id="project-subcategory-name" class="form-control" placeholder="Subcategory Name"
+                        required>
+                    <button type="button" id="add-project-subcategory-btn" data-action="create"
+                        data-type="projectSubcategory" class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control project-subcategory-search"
+                placeholder="Search Project Subcategories...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Subcategory Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="project-subcategory-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div id="project-container">
+            <div class="col-4 text-center mt-4 mb-4" style="margin: auto;">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Projects</h3>
+                    <input type="text" id="project-name" class="form-control" placeholder="Project Name" required>
+                    <input type="url" id="project-link" class="form-control" placeholder="Project Link" required>
+                    <select id="project-category-id" class="form-control" required></select>
+                    <select id="project-subcategory-id" class="form-control" multiple required></select>
+                    <input type="file" id="project-image" class="form-control" accept="image/*">
+                    <input type="file" id="project-pdf" class="form-control" accept="application/pdf">
+                    <button type="button" id="add-project-btn" data-action="create" data-type="project"
+                        class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control project-search" placeholder="Search Projects...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Project Name</th>
+                            <th>Category</th>
+                            <th>Subcategories</th>
+                            <th>Link</th>
+                            <th>Image</th>
+                            <th>PDF</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="project-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <br>
+    <div style="display: flex; align-items: center; text-align: center;">
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+        <span style="padding: 0 10px; color: #ffc400;">ヾ(￣▽￣) Bye~Bye~</span>
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+    </div>
+    <h2 class="mb-3 underline-highlight h2-section">A C A D E M Y</h2>
+    <p>(👉ﾟヮﾟ)👉 Create, Edit, Delete Academy, Subcategories, Categories</p>
+    <br>
+    <section>
+        <div id="learning-category-container">
+            <div class="col-4  mt-4 mb-4">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Categories</h3>
+                    <input type="text" id="learning-category-name" class="form-control"
+                        placeholder="Learning Category Name" required>
+                    <button type="button" id="add-learning-category-btn" data-action="create"
+                        data-type="learningCategory" class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <br>
+
+            <div style="display: flex; align-items: center; text-align: center;">
+                <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+                <span style="padding: 0 10px; color: #ffc400;">DRAGGABLE ⬇️</span>
+                <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+            </div>
+            <br>
+
+            <input type="text" class="form-control learning-category-search"
+                placeholder="Search Learning Categories...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Order Index</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="learning-category-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div id="learning-subcategory-container">
+            <div class="col-4  mb-4 mt-4">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Subcategories</h3>
+                    <input type="text" id="learning-subcategory-name" class="form-control"
+                        placeholder="Subcategory Name" required>
+                    <button type="button" id="add-learning-subcategory-btn" data-action="create"
+                        data-type="learningSubcategory" class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control learning-subcategory-search"
+                placeholder="Search Learning Subcategories...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Subcategory Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="learning-subcategory-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div id="learning-container">
+
+            <div class="col-4 text-center mb-4" style="margin: auto;">
+                <div class="flex-container mb-3">
+                    <h3 class="mb-3">Learnings</h3>
+                    <input type="text" id="learning-name" class="form-control" placeholder="Learning Name" required>
+                    <select id="learning-category-id" class="form-control" required></select>
+                    <select id="learning-subcategory-id" class="form-control" multiple required></select>
+                    <input type="file" id="learning-image" class="form-control" accept="image/*">
+                    <input type="file" id="learning-pdf" class="form-control" accept="application/pdf">
+                    <button type="button" id="add-learning-btn" data-action="create" data-type="learning"
+                        class="btn btn-success w-25">+</button>
+                </div>
+            </div>
+            <input type="text" class="form-control learning-search" placeholder="Search Learnings...">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Learning Name</th>
+                            <th>Category</th>
+                            <th>Subcategories</th>
+                            <th>Image</th>
+                            <th>PDF</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="learning-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    <br>
+    <div style="display: flex; align-items: center; text-align: center;">
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+        <span style="padding: 0 10px; color: #ffc400;">DRAGGABLE ⬇️</span>
+        <hr style="flex-grow: 1; border: none; border-top: 1px solid #ccc; margin: 0;">
+    </div>
+    <br>
+    <section id="learning-category-mapping-container">
+
+        <input type="text" class="form-control mapping-search" placeholder="Search Mappings...">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Category ID</th>
+                        <th>Category Name</th>
+                        <th>Learning ID</th>
+                        <th>Learning Name</th>
+                        <th>Order Index</th>
+                    </tr>
+                </thead>
+                <tbody id="mapping-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<!-- Modal for Editing Crypto Events -->
+<div class="modal fade" id="editCryptoEventModal" tabindex="-1" aria-labelledby="editCryptoEventModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="edit-crypto-event-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editCryptoEventModalLabel">Edit Crypto Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-crypto-event-id">
+                    <div class="mb-3">
+                        <label for="edit-crypto-event-name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="edit-crypto-event-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-crypto-event-date" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="edit-crypto-event-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-crypto-event-description" class="form-label">Description</label>
+                        <textarea class="form-control" id="edit-crypto-event-description" rows="3" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-crypto-event-url" class="form-label">URL</label>
+                        <input type="url" class="form-control" id="edit-crypto-event-url" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Editing Categories -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="edit-category-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editCategoryModalLabel">Edit Category</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-category-id">
+                    <div class="mb-3">
+                        <label for="edit-category-name" class="form-label">Category Name</label>
+                        <input type="text" class="form-control" id="edit-category-name" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Editing Projects -->
+<div class="modal fade" id="editProjectModal" tabindex="-1" aria-labelledby="editProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="edit-project-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProjectModalLabel">Edit Project</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-project-id">
+                    <div class="mb-3">
+                        <label for="edit-project-name" class="form-label">Project Name</label>
+                        <input type="text" class="form-control" id="edit-project-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-description" class="form-label">Project Description</label>
+                        <input type="text" class="form-control" id="edit-project-description" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-category" class="form-label">Category</label>
+                        <select class="form-control" id="edit-project-category"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-subcategories" class="form-label">Subcategories</label>
+                        <select class="form-control" id="edit-project-subcategories" multiple></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-link" class="form-label">Link</label>
+                        <input type="url" class="form-control" id="edit-project-link" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-image" class="form-label">Image</label>
+                        <input type="file" class="form-control" id="edit-project-image" accept="image/*">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-project-pdf" class="form-label">PDF</label>
+                        <input type="file" class="form-control" id="edit-project-pdf" accept="application/pdf">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Editing Learnings -->
+<div class="modal fade" id="editLearningModal" tabindex="-1" aria-labelledby="editLearningModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form id="edit-learning-form">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editLearningModalLabel">Edit Learning</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-learning-id">
+                    <div class="mb-3">
+                        <label for="edit-learning-name" class="form-label">Learning Name</label>
+                        <input type="text" class="form-control" id="edit-learning-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-learning-category" class="form-label">Category</label>
+                        <select class="form-control" id="edit-learning-category"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-learning-subcategories" class="form-label">Subcategories</label>
+                        <select class="form-control" id="edit-learning-subcategories" multiple></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-learning-image" class="form-label">Image</label>
+                        <input type="file" class="form-control" id="edit-learning-image" accept="image/*">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-learning-pdf" class="form-label">PDF</label>
+                        <input type="file" class="form-control" id="edit-learning-pdf" accept="application/pdf">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="/js/dashboard/main.js"></script>
+<script nonce="<%= nonce %>">
+    document.addEventListener('DOMContentLoaded', () => {
+
+        const jumpToNavigator = document.getElementById('jumpToNavigator');
+        const jumpToList = document.getElementById('jumpToList');
+        const toggleButton = document.getElementById('toggleButton');
+
+        if (!jumpToNavigator || !jumpToList || !toggleButton) {
+            console.warn("Required elements for navigation not found.");
+            return;
+        }
+
+        jumpToNavigator.style.display = 'none';
+        toggleButton.style.display = 'none';
+
+        const headings = document.querySelectorAll('.h2-section');
+        headings.forEach((heading, index) => {
+            const id = `section-${index}`;
+            heading.setAttribute('id', id);
+
+            const listItem = document.createElement('li');
+            const anchor = document.createElement('a');
+            anchor.href = `#${id}`;
+            anchor.textContent = heading.textContent;
+
+            listItem.appendChild(anchor);
+            jumpToList.appendChild(listItem);
+        });
+
+        let isManuallyClosed = false;
+
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+
+            if (scrollPosition > 100) {
+                toggleButton.style.display = 'flex';
+                if (!isManuallyClosed) {
+                    jumpToNavigator.style.display = 'block';
+                    toggleButton.innerHTML = '&#x25C0;';
+                }
+            } else {
+                toggleButton.style.display = 'none';
+                jumpToNavigator.style.display = 'none';
+                toggleButton.innerHTML = '&#x25B6;';
+                isManuallyClosed = false;
+            }
+        });
+
+        toggleButton.addEventListener('click', () => {
+            if (jumpToNavigator.style.display === 'block') {
+                jumpToNavigator.style.display = 'none';
+                toggleButton.innerHTML = '&#x25B6;';
+                isManuallyClosed = true;
+            } else {
+                jumpToNavigator.style.display = 'block';
+                toggleButton.innerHTML = '&#x25C0;';
+                isManuallyClosed = false;
+            }
+        });
+    });
+
+</script>

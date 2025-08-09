@@ -1,0 +1,160 @@
+<div class="row anderson-row text-center">
+    <div class="col-12">
+        <h2 class="mb-3 text-elegant"></h2>
+        <h2 class="mb-3 text text-elegant"></h2>
+    </div>
+</div>
+
+<div class="content-grid-cst">
+    <% contentItems.forEach((item, index)=> { %>
+        <% if (index % 2===0) { %>
+            <div class="grid-item-cst fade-in" style="--order:<%= index * 2 %>;">
+                <h3 class="mb-4 text-elegant">
+                    <%= item.title %>
+                </h3>
+                <% item.description.forEach(desc=> { %>
+                    <p class="mb-4">
+                        <%- desc %>
+                    </p>
+                    <% }) %>
+            </div>
+            <div class="grid-item-cst fade-in" style="--order:<%= index * 2 + 1 %>;">
+                <a href="<%= item.link %>">
+                    <div class="go-up">
+                        <div class="glow-holder">
+                            <img src="<%= item.image %>" class="rounded shadow" alt="<%= item.title %>">
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <% } else { %>
+                <div class="grid-item-cst fade-in" style="--order:<%= index * 2 %>;">
+                    <a href="<%= item.link %>">
+                        <div class="go-up">
+                            <div class="glow-holder">
+                                <img src="<%= item.image %>" class="rounded shadow" alt="<%= item.title %>">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="grid-item-cst fade-in" style="--order:<%= index * 2 + 1 %>;">
+                    <h3 class="mb-4 text-elegant">
+                        <%= item.title %>
+                    </h3>
+                    <% item.description.forEach(desc=> { %>
+                        <p class="mb-4">
+                            <%- desc %>
+                        </p>
+                        <% }) %>
+                </div>
+                <% } %>
+                    <% }) %>
+</div>
+<script nonce="<%= nonce %>">
+    document.addEventListener("DOMContentLoaded", () => {
+        let bubbleCount = 0; // Zähler für links/rechts Muster
+
+        function createBubble(yPosition) {
+            const bubble = document.createElement("div");
+            bubble.classList.add("neon-effect");
+
+            let randomSize = Math.random() * 100 + 250; // Größe zwischen 250px und 350px
+            bubble.style.width = `${randomSize}px`;
+            bubble.style.height = `${randomSize}px`;
+
+            // Immer abwechselnd links & rechts
+            if (bubbleCount % 2 === 0) {
+                bubble.style.left = "-80px"; // Links außerhalb des Bildschirms
+            } else {
+                bubble.style.right = "-80px"; // Rechts außerhalb des Bildschirms
+            }
+
+            // **Bubbles erscheinen direkt unter der Navbar (ab 60px Höhe)**
+            bubble.style.top = `${yPosition + 60}px`;
+
+            // Neon-Farben für modernen Look
+            const colors = [
+                "rgba(79, 209, 197, 0.4)",
+                "rgba(255, 0, 255, 0.3)",
+                "rgba(0, 255, 255, 0.4)",
+                "rgba(255, 165, 0, 0.3)"
+            ];
+            bubble.style.background = `radial-gradient(circle, ${colors[bubbleCount % colors.length]}, rgba(0, 0, 0, 0))`;
+
+            document.body.appendChild(bubble);
+            bubbleCount++;
+        }
+
+        function generateInitialBubbles() {
+            let numBubbles = 6; // Maximal 6 Bubbles
+            for (let i = 0; i < numBubbles; i++) {
+                createBubble(i * 350);
+            }
+        }
+
+        generateInitialBubbles();
+    });
+</script>
+<script nonce="<%= nonce %>" src="/js/index/scramble.js"></script>
+<script nonce="<%= nonce %>">
+    const phrases = [
+        "Neo, ..",
+        "..the world of crypto can be overwhelming.",
+        "..But it's time to stop being Mr. Anderson and start your journey.",
+        "..Take the red pill—dive into the fundamentals,",
+        "..and shape your own path."
+    ];
+
+    const el = document.querySelector('.text');
+    const fx = new TextScramble(el);
+
+    let counter = 0;
+    const next = () => {
+        fx.setText(phrases[counter]).then(() => {
+            setTimeout(next, 3000);
+        });
+        counter = (counter + 1) % phrases.length;
+    };
+
+    next();
+</script>
+<script nonce="<%= nonce %>">
+    document.addEventListener("DOMContentLoaded", async () => {
+        const marqueeContent = document.getElementById("trending-coins");
+        const marqueeClone = marqueeContent.nextElementSibling;
+
+        try {
+            const response = await fetch("/extern/trending-coins");
+            if (!response.ok) {
+                throw new Error(`HTTP-Error: ${response.status}`);
+            }
+
+            const { data } = await response.json();
+
+            if (data.length === 0) {
+                marqueeContent.innerHTML = "<li>Keine Trend-Coins verfügbar.</li>";
+                marqueeClone.innerHTML = "<li>Keine Trend-Coins verfügbar.</li>";
+                return;
+            }
+            const coinItems = data
+                .map(
+                    (coin) => `
+            <li>
+                <img src="${coin.item.small}" alt="${coin.item.name}" />
+                ${coin.item.name} (${coin.item.symbol.toUpperCase()})
+                <span style="margin-left: 1rem; color: #666;">Rank: ${coin.item.market_cap_rank}</span>
+            </li>
+        `
+                )
+                .join("");
+
+            marqueeContent.innerHTML = coinItems;
+            marqueeClone.innerHTML = coinItems;
+
+        } catch (error) {
+            console.error("Fehler beim Abrufen der Coin-Daten:", error.message);
+            marqueeContent.innerHTML = "<li>Fehler beim Laden der Trend-Coins.</li>";
+            marqueeClone.innerHTML = "<li>Fehler beim Laden der Trend-Coins.</li>";
+        }
+    });
+</script>

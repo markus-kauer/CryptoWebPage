@@ -1,0 +1,19 @@
+# einblenden 
+
+    opacity: 0;
+    animation: fadeInElements 2s ease-in-out forwards,
+}
+
+@keyframes fadeInElements {
+    0% {
+        opacity: 0;
+    }
+
+    99% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}

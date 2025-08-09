@@ -1,0 +1,10 @@
+:root {
+    --primary-bg: #090909;
+    --secondary-bg: #181818;
+    --text-color: #F7FAFC;
+    --accent-color: #4FD1C5;
+    --accent-hover: #3cb9aa;
+    --font-main: 'HK Modulator',
+        sans-serif;
+    --font-size-standard: 16px;
+}

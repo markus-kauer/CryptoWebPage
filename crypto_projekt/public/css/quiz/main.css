@@ -1,0 +1,208 @@
+/* ============================= */
+/* 🌟 Global Styles & Optimierung */
+/* ============================= */
+
+
+/* =============== */
+/* 🎨 Text Effekte */
+/* =============== */
+
+.text-elegant {
+    color: var(--elegantus);
+    text-shadow:
+        0px 0px 10px rgba(248, 248, 255, 0.8),
+        0px 0px 20px rgba(248, 248, 255, 0.6),
+        0px 0px 30px rgba(248, 248, 255, 0.4);
+    backdrop-filter: blur(2px);
+    transition: all 0.3s ease-in-out;
+}
+
+.quiz-container {
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 650px;
+    background: var(--secondary-bg);
+    /* Dunkler, transparenter Hintergrund */
+    border-radius: 12px;
+    box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.2);
+    padding: 2.5rem;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--accent-color);
+}
+
+/* ===================== */
+/* 🔹 Quiz Kategorien */
+/* ===================== */
+
+#categories {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ================= */
+/* ❓ Fragen Stil */
+/* ================= */
+
+.quiz-question {
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 0px 0px 15px rgba(255, 255, 255, 0.9);
+    margin: 30px 0;
+}
+
+/* ===================== */
+/* 🟢 Antworten Stil */
+/* ===================== */
+
+.quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+.quiz-answer-button {
+    background: rgba(79, 209, 197, 0.6);
+    color: white;
+    font-weight: bold;
+    border: 1px solid var(--accent-color);
+    padding: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0px 0px 12px rgba(79, 209, 197, 0.3);
+}
+
+.quiz-answer-button:hover {
+    background: rgba(79, 209, 197, 0.8);
+    transform: scale(1.05);
+}
+
+/* ====================== */
+/* ✅ Richtige Antwort */
+/* ====================== */
+
+.correct-answer {
+    background: rgba(0, 255, 127, 0.8) !important;
+    color: black !important;
+    border: 2px solid #00ff7f;
+    animation: correctPulse 0.5s ease-in-out;
+    box-shadow: 0px 0px 15px rgba(0, 255, 127, 0.8);
+}
+
+/* ===================== */
+/* ❌ Falsche Antwort */
+/* ===================== */
+
+.wrong-answer {
+    background: rgba(255, 69, 69, 0.8) !important;
+    color: white !important;
+    border: 2px solid #ff4c4c;
+    animation: wrongShake 0.3s ease-in-out;
+    box-shadow: 0px 0px 15px rgba(255, 69, 69, 0.8);
+}
+
+/* ✅ Animation für richtige Antwort */
+@keyframes correctPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* ❌ Animation für falsche Antwort */
+@keyframes wrongShake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* ======================= */
+/* 🔄 Neustart-Button */
+/* ======================= */
+
+#restart {
+    margin-top: 20px;
+    background: rgba(255, 165, 0, 0.8);
+    color: white;
+    font-weight: bold;
+    border: 2px solid #ffbf00;
+    padding: 12px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0px 0px 15px rgba(255, 165, 0, 0.5);
+}
+
+#restart:hover {
+    background: rgba(255, 140, 0, 0.9);
+    transform: scale(1.05);
+}
+
+/* =========================== */
+/* 📱 Responsive Anpassungen */
+/* =========================== */
+
+@media (max-width: 768px) {
+    .quiz-container {
+        width: 90%;
+        padding: 2rem;
+    }
+
+    .quiz-answer-button {
+        font-size: 16px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 500px) {
+    .quiz-container {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .quiz-question {
+        font-size: 18px;
+    }
+
+    .quiz-answer-button {
+        font-size: 14px;
+        padding: 8px;
+    }
+}

@@ -1,0 +1,70 @@
+<div class="cst-nav">
+    <div class="logo-container">
+        <a href="/">
+            <img src="/images/mix/cnpc.png" class="nav-img rounded shadow" alt="Logo">
+        </a>
+    </div>
+    <!-- Zentrierter UL-Inhalt -->
+    <div class="nav-container">
+        <ul class="nav-ul">
+            <li>
+                <% if (currentPage==='home' ) { %>
+                    <a class="nav-link active" href="/">Home</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/">Home</a>
+                        <% } %>
+            </li>
+            <li>
+                <% if (currentPage==='projects' ) { %>
+                    <a class="nav-link active" href="/projects">Research</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/projects">Research</a>
+                        <% } %>
+            </li>
+
+            <li>
+                <% if (currentPage==='learning' ) { %>
+                    <a class="nav-link active" href="/learning">Academy</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/learning">Academy</a>
+                        <% } %>
+            </li>
+            <li>
+                <% if (currentPage==='events' ) { %>
+                    <a class="nav-link active" href="/events">Events</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/events">Events</a>
+                        <% } %>
+            </li>
+            <li>
+                <% if (currentPage==='quiz' ) { %>
+                    <a class="nav-link active" href="/quiz">Quiz</a>
+                    <% } else { %>
+                        <a class="nav-link" href="/quiz">Quiz</a>
+                        <% } %>
+            </li>
+
+        </ul>
+    </div>
+
+
+    <div class="search-container">
+        <% if (currentPage==='learning' || currentPage==='projects' ) { %>
+            <input type="text" id="search-input" data-page="<%= currentPage %>" class="search-input"
+                placeholder="Search <%= currentPage === 'learning' ? 'Learnings' : 'Projects' %>...">
+            <div id="search-results" class="search-results"></div>
+            <% } %>
+    </div>
+    <div class="theme-toggle-container">
+        <button id="settings-btn" class="settings-btn">⚙️</button>
+
+        <div id="settings-menu" class="settings-menu hidden">
+            <p>Theme wechseln</p>
+            <div class="theme-toggle">
+                <input type="checkbox" id="theme-switch">
+                <label for="theme-switch" class="color-slider">😇 👿</label>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,150 @@
+.rating-container {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.thumb {
+    cursor: pointer;
+    font-size: 20px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.thumb:hover {
+    transform: scale(1.2);
+}
+
+.thumb.active {
+    color: gold;
+}
+
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-3px);
+    }
+
+    50% {
+        transform: translateX(3px);
+    }
+
+    75% {
+        transform: translateX(-3px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.thumb.shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+.dropdown-container {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.dropdown-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 2px 6px;
+    cursor: pointer;
+    font-size: 10px;
+    color: #111827;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-text {
+    margin-right: 8px;
+    font-weight: bold;
+}
+
+.dropdown-arrow {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-list {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 5px);
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    word-break: break-all;
+}
+
+.dropdown-list ul li {
+    padding: 5px;
+    list-style: none;
+    max-width: 200px;
+    word-break: break-all;
+}
+
+.dropdown-item,
+.dropdown-item:hover {
+    padding: 2px 6px;
+    font-size: 10px;
+    color: var(--primary-bg);
+    transition: background-color 0.2s;
+}
+
+.dropdown-divider {
+    height: 16px;
+    width: 2px;
+    background-color: #d1d5db;
+    margin: 0 8px;
+}
+
+.dropdown-container.open .dropdown-list {
+    display: block;
+}
+
+.dropdown-container.open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.custom-context-menu {
+    position: absolute;
+    background: #333;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+    transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: fadeIn 0.15s forwards;
+}
+
+.custom-context-menu:hover {
+    background: #444;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

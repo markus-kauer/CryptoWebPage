@@ -1,0 +1,145 @@
+<div class="quiz-container">
+    <h1 class="text-elegant">Crypto-Quiz</h1>
+
+    <div id="category-selection">
+        <div id="categories"></div>
+    </div>
+
+    <div id="quiz-section" style="display: none;">
+        <div id="quiz"></div>
+        <p id="result"></p>
+    </div>
+</div>
+
+<script nonce="<%= nonce %>">
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let correctAnswers = 0;
+    let selectedCategory = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        loadQuizCategories();
+    });
+
+    async function loadQuizCategories() {
+        try {
+            const response = await fetch("/quizcategories");
+            const categories = await response.json();
+
+            const categoryContainer = document.getElementById("categories");
+            categoryContainer.innerHTML = "";
+
+            categories.forEach(category => {
+                const button = document.createElement("button");
+                button.textContent = category.name;
+                button.classList.add("quiz-answer-button");
+                button.onclick = () => startQuiz(category.id);
+                categoryContainer.appendChild(button);
+            });
+
+        } catch (error) {
+            console.error("Fehler beim Laden der Quiz-Kategorien:", error);
+            document.getElementById("categories").innerHTML =
+                "<p class='error-text'>Kategorien konnten nicht geladen werden.</p>";
+        }
+    }
+
+    async function startQuiz(categoryId) {
+        selectedCategory = categoryId;
+
+        try {
+            const response = await fetch(`/quiz/${categoryId}`);
+            questions = await response.json();
+            currentQuestionIndex = 0;
+            correctAnswers = 0;
+
+            document.querySelector(".text-elegant").style.display = "none";
+
+            document.getElementById("category-selection").style.display = "none";
+            document.getElementById("quiz-section").style.display = "block";
+            showQuestion();
+        } catch (error) {
+            console.error("Fehler beim Laden des Quiz:", error);
+            document.getElementById("quiz").innerHTML =
+                "<p class='error-text'>Quiz konnte nicht geladen werden.</p>";
+        }
+    }
+
+    function showQuestion() {
+        const quizContainer = document.getElementById("quiz");
+        quizContainer.innerHTML = "";
+
+        if (currentQuestionIndex < questions.length) {
+            const question = questions[currentQuestionIndex];
+
+            const questionElement = document.createElement("h2");
+            questionElement.textContent = question.question_text;
+            questionElement.classList.add("quiz-question");
+            quizContainer.appendChild(questionElement);
+
+            const answerList = document.createElement("div");
+            answerList.classList.add("quiz-answers");
+
+            question.answers.forEach(answer => {
+                const button = document.createElement("button");
+                button.textContent = answer.answer_text;
+                button.classList.add("quiz-answer-button");
+                button.onclick = () => handleAnswer(button, answer.is_correct, question.answers);
+                answerList.appendChild(button);
+            });
+
+            quizContainer.appendChild(answerList);
+        } else {
+            document.getElementById("result").textContent =
+                `Du hast ${correctAnswers} von ${questions.length} richtig!`;
+
+            createRestartButton();
+        }
+    }
+
+    function handleAnswer(button, isCorrect, answers) {
+        document.querySelectorAll(".quiz-answer-button").forEach(btn => btn.disabled = true);
+
+        if (isCorrect) {
+            correctAnswers++;
+            button.classList.add("correct-answer");
+        } else {
+            button.classList.add("wrong-answer");
+            const correctButton = [...document.querySelectorAll(".quiz-answer-button")]
+                .find(btn => answers.find(a => a.answer_text === btn.textContent && a.is_correct));
+            if (correctButton) correctButton.classList.add("correct-answer");
+        }
+
+        setTimeout(() => {
+            currentQuestionIndex++;
+            showQuestion();
+        }, 5000);
+    }
+
+    function createRestartButton() {
+        let restartButton = document.getElementById("restart");
+        if (restartButton) restartButton.remove();
+
+        restartButton = document.createElement("button");
+        restartButton.id = "restart";
+        restartButton.textContent = "Neustarten";
+        restartButton.classList.add("quiz-answer-button");
+        restartButton.addEventListener("click", restartQuiz);
+
+        document.querySelector(".quiz-container").appendChild(restartButton);
+    }
+
+    function restartQuiz() {
+        document.getElementById("quiz-section").style.display = "none";
+        document.getElementById("category-selection").style.display = "block";
+        document.getElementById("result").textContent = "";
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("restart").remove();
+
+        // H1-Titel wieder anzeigen
+        document.querySelector(".text-elegant").style.display = "block";
+
+        loadQuizCategories();
+    }
+
+</script>

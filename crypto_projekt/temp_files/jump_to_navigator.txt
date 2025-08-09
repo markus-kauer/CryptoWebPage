@@ -1,0 +1,142 @@
+.jump-to-navigator {
+    text-align: left;
+    padding: 20px 10px;
+    position: fixed;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    box-shadow: var(--nav-shadow);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    z-index: 1050;
+}
+
+.jump-to-navigator ul li a {
+    padding: 10px;
+    display: inline-block;
+    position: relative;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: var(--font-size-standard);
+}
+
+.jump-to-navigator ul li a::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transform-origin: left;
+    transition: width 0.3s ease;
+}
+
+.jump-to-navigator ul li a:hover::before {
+    width: 100%;
+}
+
+.jump-to-navigator ul li a:hover {
+    color: var(--accent-color);
+}
+
+
+
+
+
+---------------------------------------- weißer rand
+
+
+.jump-to-navigator {
+    display: none;
+    position: fixed;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background-color: var(--secondary-bg);
+    color: var(--text-color);
+    padding: 20px;
+    width: 200px;
+    z-index: 1050;
+    border-radius: 8px;
+    -webkit-box-shadow: inset 0px 0px 0.5em 0px var(--text-color),
+        0px 0px 0.5em 0px var(--text-color);
+    -moz-box-shadow: inset 0px 0px 0.5em 0px var(--text-color),
+        0px 0px 0.5em 0px var(--text-color);
+    box-shadow: inset 0px 0px 0.5em 0px var(--text-color),
+        0px 0px 0.5em 0px var(--text-color);
+}
+
+.jump-to-navigator ul {
+    padding: 0 10px;
+    text-align: left;
+}
+
+.jump-to-navigator ul li {
+    list-style-type: none;
+    margin: 10px 0;
+}
+
+.jump-to-navigator ul li a {
+    display: inline-block;
+    position: relative;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: var(--font-size-standard);
+}
+
+.jump-to-navigator ul li a::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    transform-origin: left;
+    transition: width 0.3s ease;
+}
+
+.jump-to-navigator ul li a:hover::before {
+    width: 100%;
+}
+
+.jump-to-navigator ul li a:hover {
+    color: var(--accent-color);
+}
+
+.toggle-btn {
+    display: none;
+    /* Button ist initial versteckt */
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 1051;
+    /* Über der Sidebar */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.toggle-btn:hover {
+    background-color: var(--text-color);
+    color: var(--accent-color);
+}
+
+.toggle-btn.rotated {
+    transform: translateY(-50%) rotate(180deg);
+    /* Dreht den Pfeil bei Klick */
+    transition: transform 0.3s ease;
+}

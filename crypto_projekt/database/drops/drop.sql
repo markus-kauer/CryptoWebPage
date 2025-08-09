@@ -1,0 +1,2 @@
+DROP DATABASE IF EXISTS cryptonpc;
+CREATE DATABASE cryptonpc;

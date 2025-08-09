@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/login/main.css">
+
+    <style>
+        .error-message {
+            color: red;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="logincontainer">
+        <div id="errorMessages" class="error-message"></div>
+
+        <div class="login">
+            <form id="loginForm" action="/login/log1n1fff333_npc" method="POST">
+                <input type="hidden" name="x-csrf-token" value="">
+                <div class="inputs ">
+                    <label class="textlabel" for="username">Username:</label>
+                    <br>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" class="input"
+                        required>
+                    <br>
+                    <label class="textlabel" for="password">Password:</label>
+                    <br>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" class="input"
+                        required>
+                </div>
+                <button type="submit" class="btn">LOG-IN</button>
+            </form>
+        </div>
+    </div>
+    <script nonce="<%= nonce %>">
+        document.getElementById('loginForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const form = event.target;
+            const formData = new FormData(form);
+
+            const csrfTokenMatch = document.cookie.match(new RegExp('XSRF-TOKEN=([^;]+)'));
+            if (!csrfTokenMatch) {
+                document.getElementById('errorMessages').textContent = 'CSRF-Token nicht gefunden.';
+                return;
+            }
+            const csrfToken = csrfTokenMatch[1];
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': csrfToken,
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams(formData),
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    window.location.href = '/dashboard';
+                } else {
+                    document.getElementById('errorMessages').innerHTML = result.errors
+                        .map(err => `<p>${err}</p>`)
+                        .join('');
+                }
+            } catch (error) {
+                document.getElementById('errorMessages').textContent = 'Ein unerwarteter Fehler ist aufgetreten.';
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
